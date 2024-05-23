@@ -6,4 +6,4 @@
 Welcome to the ca-shared wiki! Please use the **menu to the right** to navigate through the available content.
 
 
-Important notice: The **Common Implementation Guidelines** links point to resources stored at an overarching wiki, so don't be confused when the menu to the right changes as soon as you click one of the mentioned links. 
+Important notice: The links in the **Common Implementation Guidelines** section of the table of contents of this wiki point to resources stored at an overarching wiki, so don't be confused when the menu to the right changes as soon as you klick one of the mentioned links. 
