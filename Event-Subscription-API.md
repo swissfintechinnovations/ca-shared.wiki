@@ -13,7 +13,8 @@ Business API specific fields | ???
 
 The subscription request shall contain the following field(s):
 - `eventTypes [1..n]`
-`callbackUrl [0..1]`
+- `callbackUrl [0..1]`
+
 The list of supported EventTypes and any additional fields are to be defined by the Business API owners as required.
 
 EventTypes shall be defined in the form `<Resource>:<Action>` where `<Resource>` should the name of the resource in singular and `<Action>` should be a verb in past tense, e.g. `Order:Partially_Filled`. Both `<Resource>` and `<Action>` may contain underscores.
