@@ -31,7 +31,29 @@ The implementation of a heartbeat EventType is recommended. The heartbeat event 
 
 ## Flow
 Diagram
-![event-subscription-flow](https://github.com/user-attachments/assets/bbf3d326-b3dd-4bd1-813f-6011cb3dae5a)
+```mermaid
+sequenceDiagram
+    participant SU
+    participant bLink
+    participant ResourceServer
+    participant NotificationService
+    Note over SU,NotificationService: Setup Event Subscription Configuration
+    loop over all consents
+        activate SU
+        SU ->> bLink: POST EventSubscription
+        activate bLink
+        bLink ->> ResourceServer: POST EventSubscription
+        activate ResourceServer
+        ResourceServer ->> ResourceServer: Store ID/consent of RO in context of subscription<br>(identified by access token from POST request)
+        ResourceServer -->> bLink: HTTP 201 (Created), EventSubscriptionId
+        deactivate ResourceServer
+        bLink -->> SU: HTTP 201 (Created), EventSubscriptionId
+        deactivate bLink
+
+        SU ->> SU: Store subscription ID in context of consent
+        deactivate SU
+    end
+```
 
 **Description "Setup Subscription"**
 
@@ -74,20 +96,65 @@ location: /api/bankingservices/b-link/order-placement/v1/event-subscriptions/7c5
 ## Endpoints
 Use the following endpoints to register, modify and delete event subscription resources.
 
-Endpoint Name | Resource | Endpoint URL | Mandatory/Optional
--- | -- | -- | --
-Create event-subscription | event-subscription | POST /event-subscriptions | Optional or mandatory, as per Business API specification
-Get list of event-subscriptions | list of event-subscriptions | GET /event-subscriptions | Mandatory (if the POST resource implemented)
-Get event-subscription | event-subscription | GET /event-subscriptions/{EventSubscriptionId} | Mandatory (if the POST resource implemented)
-Change event-subscription | event-subscription | PUT /event-subscriptions/{EventSubscriptionId} | Mandatory (if the POST resource implemented)
-Delete event-subscription | event-subscription | DELETE /event-subscriptions/{EventSubscriptionId} | Mandatory (if the POST resource implemented)
+| Endpoint Name                    | Resource                       | Endpoint URL                                            | Mandatory/Optional                                       |
+|----------------------------------|--------------------------------|---------------------------------------------------------|----------------------------------------------------------|
+| Create event-subscription        | event-subscription             | **POST** /event-subscriptions                           | Optional or mandatory, as per Business API specification |
+| Get list of event-subscriptions  | list of event-subscriptions    | **GET** /event-subscriptions                            | Mandatory (if the POST resource implemented)             |
+| Get event-subscription           | event-subscription             | **GET** /event-subscriptions/\{EventSubscriptionId\}    | Mandatory (if the POST resource implemented)             |
+| Change event-subscription        | event-subscription             | **PUT** /event-subscriptions/\{EventSubscriptionId\}    | Mandatory (if the POST resource implemented)             |
+| Delete event-subscription        | event-subscription             | **DELETE** /event-subscriptions/\{EventSubscriptionId\} | Mandatory (if the POST resource implemented)             |
 
 
 These endpoints allow easy management of subscribed EventTypes within one subscription per SP, SU, consent, API and major API version. In case the SU has lost the subscription ID, it may easily be retrieved using the "Get list of EventSubscriptionIds" endpoint. This endpoint shall support cursor based paging (using  <code>cursor</code>  and  <code>limit</code>  parameters).
 The endpoints to register, modify and delete event subscription resources require an access token.
 
 Example: Migrate Event Subscription for API V1 to the next major version V2
-![event-subscriptin-example](https://github.com/user-attachments/assets/44f46710-81a5-4f03-9ac5-bed09df163ae)
+```mermaid
+sequenceDiagram
+    participant SU
+    participant bLink
+    participant ResourceServer
+    participant NotificationService
+
+    Note over SU,NotificationService: Initial Setup of old Event Subscription Configuration for API V1
+
+    activate SU
+    SU ->> bLink: POST EventSubscription V1
+    activate bLink
+    bLink ->> ResourceServer: POST EventSubscription V1
+    activate ResourceServer
+    ResourceServer -->> bLink: HTTP 201 (Created), EventSubscriptionId V1
+    deactivate ResourceServer
+    bLink -->> SU: HTTP 201 (Created), EventSubscriptionId V1
+    deactivate bLink
+    deactivate SU
+    
+    Note over SU,NotificationService: Migration Step 1: Setup new Event Subscription Configuration for API V2
+
+    activate SU
+    SU ->> bLink: POST EventSubscription V2
+    activate bLink
+    bLink ->> ResourceServer: POST EventSubscription V2
+    activate ResourceServer
+    ResourceServer -->> bLink: HTTP 201 (Created), EventSubscriptionId V2
+    deactivate ResourceServer
+    bLink -->> SU: HTTP 201 (Created), EventSubscriptionId V2
+    deactivate bLink
+    deactivate SU
+    
+    Note over SU,NotificationService: Migration Step 2: Delete old Event Subscription Configuration for API V1
+
+    activate SU
+    SU ->> bLink: DELETE EventSubscription V1, EventSubscriptionId V1
+    activate bLink
+    bLink ->> ResourceServer: DELETE EventSubscription V1
+    activate ResourceServer
+    ResourceServer -->> bLink: HTTP 204 (No Content)
+    deactivate ResourceServer
+    bLink -->> SU: HTTP 204 (No Content)
+    deactivate bLink
+    deactivate SU 
+```
 
 ## Error handling
 
