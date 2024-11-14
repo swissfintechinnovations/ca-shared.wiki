@@ -99,6 +99,7 @@ Remark 2: the event-type codes shown in the example are fictitious.
 **Description "Optionally fetch resource" [Step 2]**
 
 1. SU fetches resource.
+
 Example:
 ```
 GET /api/bankingservices/b-link/order-placement/v1/orders/abcd1234 HTTP/1.1
@@ -109,6 +110,7 @@ authorization: bearer 65a8e1a2-7189-460a-a9c9-dadd6b426926
 ```
 
 2. SP returns resource.
+
 Example:
 ```
 HTTP/1.1 200 OK
