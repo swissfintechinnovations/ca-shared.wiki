@@ -18,7 +18,57 @@ The event notifications have the same structure as in the Real-time Event Notifi
 
 ## Flow
 Diagram  
-![aggregated-polling-flow-2](https://github.com/user-attachments/assets/40532cc8-610e-49e3-952d-0c4fba58c3b5)
+```mermaid
+sequenceDiagram
+    participant SU
+    participant bLink
+    participant ResourceServer
+    participant NotificationService
+
+    loop
+        opt Optionally
+            Note over SU,NotificationService: Step 1: Lookup with pending events
+                loop until empty response
+                activate SU
+                SU ->> bLink: Lookup subscriptions with pending events
+                activate bLink
+                bLink ->> NotificationService: Lookup subscriptions {cursor, limit, timestamp}
+                activate NotificationService
+                NotificationService -->> bLink: HTTP 200 (OK), zero or more EventSubscriptionIds
+                deactivate NotificationService
+                bLink -->> SU: HTTP 200 (OK), zero or more EventSubscriptionIds
+            end
+        end
+        loop over all subscriptions or just the subscriptions from step 1
+            loop until empty response
+                note over SU,NotificationService: Step 2: Poll for new events
+
+                SU ->> bLink: Poll for events
+                activate bLink
+                bLink ->> NotificationService: Poll for events of the subscription {cursor, limit, timestamp}
+                activate NotificationService
+                NotificationService -->> bLink: HTTP 200 (OK), zero or more Events
+                deactivate NotificationService
+                bLink -->> SU: HTTP 200 (OK), zero or more Events
+
+                opt If SU requires full resources
+                    loop iterate over events received
+                        SU ->> bLink: GET resource
+                        activate bLink
+                        bLink ->> ResourceServer: GET resource
+                        activate ResourceServer
+                        ResourceServer -->> bLink: HTTP 200 (OK), response
+                        deactivate ResourceServer
+                        bLink -->> SU: HTTP 200 (OK), response
+                        deactivate bLink
+                    end
+                end
+            end
+        end
+
+        SU ->> SU: wait
+    end
+```
 
 **Description "Aggregated Polling"**
 
