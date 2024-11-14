@@ -29,7 +29,46 @@ The API Specific Part may contain useful information to update the Resource at t
 
 ## Flow
 Diagram  
-![event-subscription-flow-2](https://github.com/user-attachments/assets/33fccd34-c7e5-49cf-921f-8888798a6ba1)
+```mermaid
+sequenceDiagram
+    participant SU
+    participant bLink
+    participant ResourceServer
+    participant NotificationService
+
+    Note over SU,NotificationService: Step 1: Deliver Event Notification
+    loop Retry Until Successful (as per retry policy)
+        activate NotificationService
+        NotificationService ->> bLink: POST (blink-event-notification-uri), EventNotification
+        activate bLink
+        bLink ->> SU: POST (su-event-notification-uri), EventNotification
+        activate SU
+        SU ->> SU: Lookup consent/RO using eventSubscriptionId
+        alt Success
+            SU -->> bLink: HTTP 202 (Accepted)
+            bLink -->> NotificationService: HTTP 202 (Accepted)
+        else failure
+            SU -->> bLink: HTTP 400/500
+            deactivate SU
+            bLink -->> NotificationService: HTTP 400/500
+            deactivate bLink
+            deactivate NotificationService
+        end
+    end
+
+    Note over SU,NotificationService: Step 2: Optionally fetch resource
+    opt if SU requires full resource
+        activate SU
+        SU ->> bLink: GET resource
+        activate bLink
+        bLink ->> ResourceServer: GET resource
+        activate ResourceServer
+        ResourceServer -->> bLink: HTTP 200 (OK), Resource
+        deactivate ResourceServer
+        bLink -->> SU: HTTP 200 (OK), Resource
+        deactivate SU
+    end
+```
 
 
 **Description "Real-time Notification" [Step 1]**
