@@ -44,11 +44,124 @@ Real-time event notifications | - Very efficient: Data is only updated when a ch
 Aggregated polling | - Very efficient: Data is only updated when a change occurred <br/> - SU does not have to implement an endpoint <br/> - SU does not have to open a hole in the firewall | - SP has to implement creation of event notifications <br/> - SP has to implement endpoint for fetching event notification
 
 ###  Polling
-![polling-flow](https://github.com/user-attachments/assets/0666c332-164a-4eaf-949a-915f091de26c)
+```mermaid
+sequenceDiagram
+    Note left of ServiceUser: A (v1)
+    Note right of ServiceProvider: A (v1)
+    ServiceUser ->> ServiceProvider: Fetch order A
+    activate ServiceProvider
+    ServiceProvider -->> ServiceUser: Return current version of order A (v1)
+    deactivate ServiceProvider
+
+    ServiceUser ->> ServiceProvider: Fetch order A
+    activate ServiceProvider
+    ServiceProvider -->> ServiceUser: Return current version of order A (v1)
+    deactivate ServiceProvider
+
+
+    CoreSystem -->> ServiceProvider: Partial fill on order A
+    activate ServiceProvider
+    ServiceProvider ->> ServiceProvider: Update order A to Version 2
+
+    Note right of ServiceProvider: A (v2)
+    deactivate ServiceProvider
+
+    ServiceUser ->> ServiceProvider: Fetch order A
+    activate ServiceProvider
+    ServiceProvider -->> ServiceUser: Return current version of order A (v2)
+    deactivate ServiceProvider
+    Note over ServiceUser: Update order A to version 2
+    Note left of ServiceUser: A (v2)
+```
 
 ### Real-time event notifications
-![event-notification-flow](https://github.com/user-attachments/assets/ba450b7d-59ab-420f-aea6-0877a10bbb92)
+```mermaid
+sequenceDiagram
+    participant ServiceUser
+    participant ServiceProvider
+    Note left of ServiceUser: A (v1)
+    Note left of ServiceUser: B (v1)
+
+    CoreSystem -->> ServiceProvider: Partial fill on order A
+    activate ServiceProvider
+    ServiceProvider ->> ServiceProvider: Update order A to Version 2
+    ServiceProvider ->> ServiceUser: Send event notification for Order A (v2)
+    deactivate ServiceProvider
+    activate ServiceUser
+    ServiceUser -->> ServiceProvider: Return "notification accepted"
+
+    Note over ServiceUser: Fetch order A to get updated data
+
+    ServiceUser ->> ServiceProvider: Fetch order A
+    activate ServiceProvider
+    ServiceProvider -->> ServiceUser: Return current version of order A (v2)
+    deactivate ServiceProvider
+    Note over ServiceUser: Update order A to version 2
+    Note left of ServiceUser: A (v2)
+    deactivate ServiceUser
+
+    CoreSystem -->> ServiceProvider: Partial fill on order B
+    activate ServiceProvider
+    ServiceProvider ->> ServiceProvider: Update order B to Version 2
+    ServiceProvider ->> ServiceUser: Send event notification for Order B (v2)
+    deactivate ServiceProvider
+    activate ServiceUser
+    ServiceUser -->> ServiceProvider: Return "notification accepted"
+
+    Note over ServiceUser: Fetch order B to get updated data
+
+    ServiceUser ->> ServiceProvider: Fetch order B
+    activate ServiceProvider
+    ServiceProvider -->> ServiceUser: Return current version of order B (v2)
+    deactivate ServiceProvider
+    Note over ServiceUser: Update order B to version 2
+    Note left of ServiceUser: B (v2)
+    deactivate ServiceUser
+```
 
 ### Aggregated polling
-![aggregated-polling-flow](https://github.com/user-attachments/assets/49fe3fa1-112b-4f87-aba3-5f34860d0b67)
+```mermaid
+sequenceDiagram
+    participant ServiceUser
+    participant ServiceProvider
+    
+    Note left of ServiceUser: A (v1)
+    Note left of ServiceUser: B (v1)
+
+    CoreSystem -->> ServiceProvider: Partial fill on order A
+    activate ServiceProvider
+    ServiceProvider ->> ServiceProvider: Update order A to Version 2
+    Note over ServiceProvider: Store Event-Notification for A (v2)
+    deactivate ServiceProvider
+
+    CoreSystem -->> ServiceProvider: Partial fill on order B
+    activate ServiceProvider
+    ServiceProvider ->> ServiceProvider: Update order B to Version 2
+    Note over ServiceProvider: Store Event-Notification for B (v2)
+    deactivate ServiceProvider
+
+    ServiceUser ->> ServiceProvider: Fetch new event notifications
+    activate ServiceProvider
+    activate ServiceUser
+    Note over ServiceProvider: Load Event-Notifications for A (v2) and B (v2)
+    ServiceProvider -->> ServiceUser: Return current event notifications
+    deactivate ServiceProvider
+
+    Note over ServiceUser: identify entities to be updated
+
+    ServiceUser ->> ServiceProvider: Fetch order A
+    activate ServiceProvider
+    ServiceProvider -->> ServiceUser: Return current version of Order A (v2)
+    deactivate ServiceProvider
+    Note over ServiceUser: Update order A to version 2
+    Note left of ServiceUser: A (v2)
+
+    ServiceUser ->> ServiceProvider: Fetch order B
+    activate ServiceProvider
+    ServiceProvider -->> ServiceUser: Return current version of Order B (v2)
+    deactivate ServiceProvider
+    Note over ServiceUser: Update order B to version 2
+    Note left of ServiceUser: B (v2)
+    deactivate ServiceUser
+```
 
