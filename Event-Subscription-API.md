@@ -33,9 +33,10 @@ The implementation of a heartbeat EventType is recommended. The heartbeat event 
 Diagram
 ![event-subscription-flow](https://github.com/user-attachments/assets/bbf3d326-b3dd-4bd1-813f-6011cb3dae5a)
 
-Description "Setup Subscription"
+**Description "Setup Subscription"**
 
 1. SU posts subscription request to SP (notifier).
+
 Example:
 ```
 POST /api/bankingservices/b-link/order-placement/v1/event-subscriptions HTTP/1.1
@@ -53,7 +54,7 @@ authorization: bearer 65a8e1a2-7189-460a-a9c9-dadd6b426926
 
 Note: example shows implementation of event-subscription endpoint per API, e.g. there would be one endpoint each for customer management, custody services and order management (ca-wealth).
 
-2. SP stores the ID / consent of the RO in the context of the subscription
+2. SP stores the ID / consent of the RO in the context of the subscription.
 
 3. SP returns response with HTTP code 201 (Created) and the EventSubscriptionId in the response body.
 
