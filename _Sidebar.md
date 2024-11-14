@@ -4,7 +4,7 @@
 **Webhooks and Aggregated Polling**
 - [Introduction](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Introduction)
 - [Event Subscription API](https://github.com/swissfintechinnovations/ca-shared/wiki/Event-Subscription-API)
-- [Real-time Event Notification API](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Real-time-Event-Notification-API)
+- [Real-time Event Notification API](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Real%E2%80%90time-Event-Notification-API)
 - [Aggregated Polling API](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Aggregated-Polling-API)
 
 **Common Implementation Guidelines**
