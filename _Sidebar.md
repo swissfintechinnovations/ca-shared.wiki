@@ -1,7 +1,7 @@
 **Wiki**
 - [Home](https://github.com/swissfintechinnovations/ca-shared/wiki)
 
-**Shared Topics**
+**Shared Content**
 - [Webhooks and Aggregated Polling](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Introduction)
   - [Event Subscription API](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Event-Subscription-API)
   - [Real-time Event Notification API](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Real%E2%80%90time-Event-Notification-API)
