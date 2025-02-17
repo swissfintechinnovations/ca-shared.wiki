@@ -8,7 +8,7 @@
   - [Aggregated Polling API](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Aggregated-Polling-API)
   - [Roles and Responsibilities](https://github.com/swissfintechinnovations/ca-shared/wiki/Webhooks:-Roles-and-Responsibilities)
 
-- [Directory Services](https://github.com/swissfintechinnovations/ca-shared/wiki/Directory-Services)
+- [Directory Services](https://github.com/swissfintechinnovations/ca-shared/wiki/Directory-Services:-Introduction)
 
 **Common Implementation Guidelines**
 - [Style Guide Common API](https://github.com/swissfintechinnovations/.github/wiki/Style-Guide-Common-APIs)
