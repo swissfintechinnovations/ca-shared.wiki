@@ -74,7 +74,7 @@ For a robust SU implementation this means: receive webhooks and acknowledge with
 | Operation | Endpoint | Description |
 |---|---|---|
 | `POST` | `/event-subscriptions` | Create a subscription (event types, callback URL) |
-| `GET` | `/event-subscriptions` | Get list of subscriptions |
+| `GET` | `/event-subscriptions` | Get list of subscriptions (one subscription is bound to exactly one OAuth2 consent) |
 | `GET` | `/event-subscriptions/{eventSubscriptionId}` | Retrieve a subscription |
 | `PATCH`/`PUT` | `/event-subscriptions/{eventSubscriptionId}` | Update a subscription |
 | `DELETE` | `/event-subscriptions/{eventSubscriptionId}` | Delete a subscription |
