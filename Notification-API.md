@@ -1,5 +1,3 @@
-# Event Notification API
-
 ## Purpose
 
 The SFTI Event Notification API provides a generic, cross-stream framework for secure, standardized event-based communication between financial ecosystem participants. Its main purpose is to keep the data replicated by a Service User (SU) reasonably consistent with the golden source of the Service Provider (SP), without constant polling of individual resources.
